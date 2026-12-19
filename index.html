@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERRA — Женская одежда</title>
+<link rel="stylesheet" href="style.css">
+<header>
+<nav><button data-a="menu">Каталог <i data-i="down"></i></button><button data-a="all">Новинки</button><button data-a="collections">Коллекции</button></nav>
+<button class="mobile" data-a="menu" aria-label="Меню"><i data-i="menu"></i></button>
+<a class="logo" href="./index.html">VERRA</a>
+<div class="tools"><button data-a="search" aria-label="Поиск"><i data-i="search"></i></button><button data-a="likes" aria-label="Избранное"><i data-i="heart"></i></button><button data-a="cart" aria-label="Корзина"><i data-i="bag"></i><b hidden></b></button></div>
+</header>
+<main>
+<section class="hero">
+<img class="scene active" src="0.jpg" alt="Пуховик Après Ski в Альпах">
+<img class="scene" src="2.jpg" alt="Трикотаж коллекции Chalet">
+<div class="copy">
+<div class="season">Зима 2026/27</div>
+<h1>Après Ski</h1>
+<button class="cta" data-a="shop">Смотреть коллекцию <i data-i="arrow"></i></button>
+</div>
+<div class="controls"><button data-a="prev" aria-label="Назад"><i data-i="arrow"></i></button><span id="num">01</span><div class="track"></div>02<button data-a="next" aria-label="Вперёд"><i data-i="arrow"></i></button></div>
+<button class="look" data-a="look"><i data-i="plus"></i>Смотреть образ</button>
+</section>
+<section id="catalog">
+<div class="heading"><h2>Новинки</h2><div id="filters"></div></div>
+<div id="grid"></div>
+</section>
+</main>
+<footer>VERRA <button data-a="top">Наверх ↑</button></footer>
+<dialog aria-labelledby="title"><div class="bar"><h2 id="title"></h2><button aria-label="Закрыть" data-a="close"><i data-i="close"></i></button></div><div id="body"></div></dialog>
+<script src="app.js"></script>
+</html>
