@@ -81,7 +81,7 @@ function detail(i){
  const [name,price,cat,color]=products[i]
  const sizes=cat===4?['Единый']:['XS','S','M','L','XL']
  openPanel(name,`<div class="detail">${pic(i)}</div><div class="price">${color}<span>${money(price)}</span></div>
- <span id="label">Размер</span><div class="sizes">${sizes.map((s,k)=>btn('size',s,k,sizes.length===1?'selected':'')).join('')}</div>
+ ${guide(i,sizes)}<span id="label">Размер</span><div class="sizes">${sizes.map((s,k)=>btn('size',s,k,sizes.length===1?'selected':'')).join('')}</div>
  ${wide('add','Добавить в корзину',i)}${btn('favorite',likes.includes(i)?'Убрать из избранного':'В избранное',i)}`)
 }
 const total=()=>money(cart.reduce((sum,c)=>sum+products[c.i][1]*c.qty,0))
@@ -98,10 +98,11 @@ document.addEventListener('click',e=>{
  if(!el)return
  const a=el.dataset.a,i=Number(el.dataset.id||0)
  switch(a){
+ case 'why':closePanel();document.querySelector('#why').scrollIntoView();break
  case 'close':closePanel();break
  case 'top':window.scrollTo(0,0);break
  case 'next':case 'prev':switchSlide(1-slide);break
- case 'menu':openPanel('Каталог',btn('all','Новинки')+categories.slice(1).map((s,k)=>btn('filter',s,k+1)).join('')+btn('collections','Коллекции'));break
+ case 'menu':openPanel('Каталог',btn('all','Новинки')+categories.slice(1).map((s,k)=>btn('filter',s,k+1)).join('')+btn('collections','Коллекции')+btn('why','Почему VERRA'));break
  case 'collections':openPanel('Коллекции',collections.map((s,k)=>`<button class="banner" style="background-image:url(${k*2}.jpg)" data-a="collection" data-id="${k}">${s}</button>`).join(''));break
  case 'collection':switchSlide(i)
  case 'shop':case 'all':case 'filter':
@@ -126,6 +127,7 @@ document.addEventListener('click',e=>{
   if(dialog.open&&$('#title').textContent==='Избранное')favorites()
   break
  case 'likes':favorites();break
+ case 'measure':document.querySelectorAll('.sizes button')[i].click();el.closest('details').open=false;document.querySelectorAll('.sizes button')[i].focus();break
  case 'size':$('.selected')?.classList.remove('selected');el.classList.add('selected');$('#label').textContent='Размер';break
  case 'add':{
   const size=$('.selected')?.textContent
@@ -148,4 +150,5 @@ let start
 $('.hero').ontouchstart=e=>start=e.touches[0].clientX
 $('.hero').ontouchend=e=>{if(Math.abs(e.changedTouches[0].clientX-start)>60)switchSlide(1-slide)}
 catalog()
+
 

@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VERRA — Женская одежда</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <header>
-<nav><button data-a="menu">Каталог <i data-i="down"></i></button><button data-a="all">Новинки</button><button data-a="collections">Коллекции</button></nav>
+<nav><button data-a="menu">Каталог <i data-i="down"></i></button><button data-a="all">Новинки</button><button data-a="collections">Коллекции</button><button data-a="why">Почему мы</button></nav>
 <button class="mobile" data-a="menu" aria-label="Меню"><i data-i="menu"></i></button>
 <a class="logo" href="./index.html">VERRA</a>
 <div class="tools"><button data-a="search" aria-label="Поиск"><i data-i="search"></i></button><button data-a="likes" aria-label="Избранное"><i data-i="heart"></i></button><button data-a="cart" aria-label="Корзина"><i data-i="bag"></i><b hidden></b></button></div>
@@ -26,8 +26,17 @@
 <div class="heading"><h2>Новинки</h2><div id="filters"></div></div>
 <div id="grid"></div>
 </section>
+<section id="why">
+<div class="story"></div>
+<div class="reasons">
+<h2>Почему VERRA</h2>
+<h3>Образы из коллекции</h3><p>Нажмите «Смотреть образ» на баннере, чтобы найти вещи с фотографии. В Après Ski это жемчужный пуховик и очки Glacier.</p>
+<h3>Подсказки по размеру</h3><p>Сравните свои мерки с таблицей в карточке вещи. Выбрать размер можно прямо в таблице.</p>
+<h3>Избранное под рукой</h3><p>Отмечайте вещи сердцем. Подборка сохранится в этом браузере, и к ней можно вернуться позже.</p>
+</div></section>
 </main>
 <footer>VERRA <button data-a="top">Наверх ↑</button></footer>
 <dialog aria-labelledby="title"><div class="bar"><h2 id="title"></h2><button aria-label="Закрыть" data-a="close"><i data-i="close"></i></button></div><div id="body"></div></dialog>
-<script src="app.js"></script>
+<script src="guide.js"></script><script src="app.js?v=2"></script>
 </html>
+
